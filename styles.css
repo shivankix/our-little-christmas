@@ -910,6 +910,187 @@ dialog[open] { animation: dialog-in .42s cubic-bezier(.16, 1, .3, 1) both; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
+/* ---------- Love, hearts & little notes ---------- */
+.love-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.float-heart {
+  position: absolute;
+  bottom: -8%;
+  left: var(--x, 50%);
+  color: var(--c, #f4b2b9);
+  font-size: var(--s, 16px);
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(255, 190, 200, .55);
+  opacity: 0;
+  animation: heart-rise var(--dur, 18s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes heart-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(.7); }
+  10% { opacity: var(--o, .8); }
+  50% { transform: translate3d(var(--sway, 24px), -52vh, 0) rotate(12deg) scale(1); }
+  85% { opacity: var(--o, .8); }
+  100% { opacity: 0; transform: translate3d(calc(var(--sway, 24px) * -1), -106vh, 0) rotate(-10deg) scale(.85); }
+}
+.heart-pop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pop-heart {
+  position: absolute;
+  left: var(--x, 50vw);
+  top: var(--y, 50vh);
+  color: var(--c, #f4b2b9);
+  font-size: var(--s, 16px);
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 190, 200, .6), 0 2px 8px rgba(0, 0, 0, .25);
+  opacity: 0;
+  animation: heart-pop var(--dur, 1s) cubic-bezier(.2, .7, .3, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes heart-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(0deg); }
+  18% { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px) * .28), calc(-50% + var(--dy, -40px) * .34)) scale(1.12) rotate(var(--rot, 0deg)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -40px) + 48px)) scale(.6) rotate(calc(var(--rot, 0deg) * 2)); }
+}
+
+.hero-love-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 0;
+  color: #f7c6cd;
+  font: italic 600 clamp(1.05rem, 1.4vw, 1.3rem)/1 var(--display);
+  letter-spacing: .01em;
+  text-shadow: 0 2px 18px rgba(255, 170, 185, .35);
+  white-space: nowrap;
+}
+.hero-love-note i {
+  display: inline-block;
+  color: var(--rose);
+  font-style: normal;
+  font-size: .72em;
+  animation: heart-beat 2.4s ease-in-out infinite;
+}
+.hero-love-note i:nth-of-type(2) { animation-delay: .5s; }
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); opacity: .75; }
+  50% { transform: scale(1.28); opacity: 1; }
+}
+
+.love-strip {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid rgba(243, 207, 136, .16);
+  border-bottom: 1px solid rgba(243, 207, 136, .16);
+  background: linear-gradient(90deg, #061b1c, #0b2a28 50%, #061b1c);
+}
+.love-strip::before, .love-strip::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 90px;
+  content: '';
+  pointer-events: none;
+}
+.love-strip::before { left: 0; background: linear-gradient(90deg, #061b1c, transparent); }
+.love-strip::after { right: 0; background: linear-gradient(270deg, #061b1c, transparent); }
+.love-strip-track {
+  display: flex;
+  width: max-content;
+  animation: love-scroll 42s linear infinite;
+}
+.love-strip-group { display: flex; align-items: center; gap: 26px; padding-right: 26px; }
+.love-strip-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  color: rgba(255, 240, 214, .82);
+  font: italic 600 1.16rem/1 var(--display);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.love-strip-group span:nth-child(even) { color: #f6bfc8; }
+.love-strip-group i {
+  color: var(--rose);
+  font-style: normal;
+  font-size: .78em;
+  text-shadow: 0 0 12px rgba(255, 170, 185, .55);
+}
+.love-strip-group span:nth-child(even) i { color: var(--gold); }
+@keyframes love-scroll { to { transform: translateX(-50%); } }
+
+.gift-card-num::before {
+  margin-right: 7px;
+  color: var(--rose);
+  content: '♡';
+  font-size: .9em;
+  letter-spacing: 0;
+}
+.gift-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: -6px 0 13px;
+  color: var(--accent, var(--gold));
+  font-size: .62rem;
+}
+.gift-hearts i { font-style: normal; animation: heart-beat 2.6s ease-in-out infinite; }
+.gift-hearts i:nth-child(2) { animation-delay: .35s; }
+.gift-hearts i:nth-child(3) { animation-delay: .7s; }
+
+.letter-sheet::before, .letter-sheet::after {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  content: '';
+  pointer-events: none;
+  opacity: .2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b6545a' d='M12 20.6C7.8 17.5 3 14.1 3 9.3A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 9 2.6c0 4.8-4.8 8.2-9 11.3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.letter-sheet::before { top: 26px; left: 24px; transform: rotate(-16deg); }
+.letter-sheet::after { right: 26px; bottom: 28px; transform: rotate(14deg); }
+.letter-body p.letter-ps {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(154, 107, 66, .34);
+  color: #9c4747;
+  font-style: italic;
+}
+
+.footer-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 3px 0;
+  color: var(--rose);
+  font-size: .68rem;
+}
+.footer-hearts i { font-style: normal; animation: heart-beat 2.8s ease-in-out infinite; }
+.footer-hearts i:nth-child(2) { color: var(--gold); animation-delay: .4s; }
+.footer-hearts i:nth-child(3) { animation-delay: .8s; }
+
+@media (max-width: 1000px), (max-aspect-ratio: 6/5) {
+  .hero-love-note { justify-content: center; gap: 8px; margin-top: 16px; font-size: 1.02rem; }
+  .love-strip { padding: 11px 0; }
+  .love-strip-group { gap: 18px; padding-right: 18px; }
+  .love-strip-group span { gap: 18px; font-size: 1rem; }
+  .letter-sheet::before, .letter-sheet::after { width: 30px; height: 30px; }
+  .letter-sheet::before { top: 46px; left: 12px; }
+  .letter-sheet::after { right: 12px; bottom: 80px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) and (min-width: 1001px) and (min-aspect-ratio: 6/5) {
   .hero-copy { left: 4.5vw; width: 48vw; }

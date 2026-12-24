@@ -28,6 +28,7 @@
           <p>Your browser could not open the 3D scene.<br>Your letter and gifts are still waiting below.</p>
         </div>
         <div class="hotspots" id="hotspots" aria-label="Things to open in the scene"></div>
+        <div class="love-layer" id="loveLayer" aria-hidden="true"></div>
         <div class="scene-caption" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg>
           <span>Drag to wander <i>·</i> Scroll to zoom</span>
@@ -88,8 +89,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
           </a>
         </div>
+        <p class="hero-love-note"><span>I love you</span><i>♥</i><span>I love you</span><i>♥</i><span>I love you</span></p>
       </div>
     </section>
+    <div class="love-strip" aria-hidden="true">
+      <div class="love-strip-track" id="loveStrip"></div>
+    </div>
     <section class="shelf" id="gifts" aria-labelledby="shelfTitle">
       <div class="shelf-inner">
         <div class="section-head">
@@ -146,7 +151,8 @@
   </main>
   <footer class="site-footer">
     <strong>Merry Christmas &amp; happy two months, my love.</strong>
-    <span>Made just for you, with all my heart. ✦</span>
+    <span class="footer-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+    <span>Made just for you, with all my heart. I love you, always. ✦</span>
   </footer>
   <dialog class="paper-dialog" id="letterDialog" aria-labelledby="letterTitle">
     <article class="letter-sheet">
@@ -164,6 +170,7 @@
         <p>Thank you for being exactly who you are. I’m so grateful I get to be yours, and I don’t want to take a single moment of it for granted.</p>
         <p>Here’s my Christmas wish for us: more late-night talks, more silly little adventures, more slow mornings, and a whole lifetime of Christmases together. I’ll keep making room for you in every dream and every plan.</p>
         <p>I love you more than words can hold — today, tomorrow, and always.</p>
+        <p class="letter-ps">P.S. I love you — more than yesterday, and less than tomorrow. ♡</p>
       </div>
       <div class="letter-signoff">
         <div>
@@ -189,6 +196,7 @@
       <h2 id="giftTitle">A promise, tied in gold</h2>
       <p class="gift-tagline" id="giftTagline"></p>
       <div class="gift-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <div class="gift-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></div>
       <p class="gift-message" id="giftMessage"></p>
       <p class="gift-closing" id="giftClosing"></p>
       <div class="gift-card-actions">

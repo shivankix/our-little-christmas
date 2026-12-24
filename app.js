@@ -70,6 +70,89 @@ function showToast(message, duration = 2800) {
   toastTimer = window.setTimeout(() => toast.classList.remove('show'), duration);
 }
 
+/* ---------- Hearts and little love notes on the page ---------- */
+const loveLayer = $('#loveLayer');
+const heartColors = ['#f7b4be', '#ffd18a', '#fff0dc', '#f58ea4', '#f9c9d3', '#ffe1b0'];
+
+function buildLoveStrip() {
+  const track = $('#loveStrip');
+  if (!track) return;
+  const notes = ['I love you', 'my favorite person', 'two months & counting', 'I love you', 'you & me, always', 'merry Christmas, my love', 'I love you', 'every day with you'];
+  const makeGroup = () => {
+    const group = document.createElement('div');
+    group.className = 'love-strip-group';
+    for (let round = 0; round < 2; round += 1) {
+      notes.forEach((text, index) => {
+        const item = document.createElement('span');
+        item.textContent = text;
+        const heart = document.createElement('i');
+        heart.textContent = index % 2 === 0 ? '♥' : '✧';
+        item.append(heart);
+        group.append(item);
+      });
+    }
+    return group;
+  };
+  track.replaceChildren(makeGroup(), makeGroup());
+}
+
+function buildFloatingHearts() {
+  if (!loveLayer || reducedMotion) return;
+  const count = window.innerWidth < 700 ? 9 : 15;
+  const glyphs = ['♥', '♡', '❤'];
+  for (let i = 0; i < count; i += 1) {
+    const heart = document.createElement('span');
+    heart.className = 'float-heart';
+    heart.textContent = glyphs[i % 3];
+    heart.style.setProperty('--x', (4 + Math.random() * 92).toFixed(1) + '%');
+    heart.style.setProperty('--s', (11 + Math.random() * 15).toFixed(1) + 'px');
+    heart.style.setProperty('--c', heartColors[i % heartColors.length]);
+    heart.style.setProperty('--dur', (15 + Math.random() * 13).toFixed(1) + 's');
+    heart.style.setProperty('--delay', (-Math.random() * 24).toFixed(1) + 's');
+    heart.style.setProperty('--sway', (14 + Math.random() * 30).toFixed(0) + 'px');
+    heart.style.setProperty('--o', (0.45 + Math.random() * 0.4).toFixed(2));
+    loveLayer.append(heart);
+  }
+}
+
+let popLayer = null;
+function spawnHeartPop(clientX, clientY, count = 8) {
+  if (reducedMotion || count <= 0) return;
+  if (!popLayer || !popLayer.isConnected) {
+    popLayer = document.createElement('div');
+    popLayer.className = 'heart-pop-layer';
+    popLayer.setAttribute('aria-hidden', 'true');
+    document.body.append(popLayer);
+  }
+  if (popLayer.childElementCount > 60) return;
+  const glyphs = ['♥', '♡', '❤', '✦'];
+  for (let i = 0; i < count; i += 1) {
+    const heart = document.createElement('span');
+    heart.className = 'pop-heart';
+    heart.textContent = glyphs[(i + Math.floor(Math.random() * 3)) % glyphs.length];
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.7;
+    const reach = 38 + Math.random() * 62;
+    heart.style.setProperty('--x', (clientX + (Math.random() - 0.5) * 16).toFixed(0) + 'px');
+    heart.style.setProperty('--y', (clientY + (Math.random() - 0.5) * 14).toFixed(0) + 'px');
+    heart.style.setProperty('--dx', (Math.cos(angle) * reach * (0.6 + Math.random() * 0.6)).toFixed(0) + 'px');
+    heart.style.setProperty('--dy', (Math.sin(angle) * reach - 34).toFixed(0) + 'px');
+    heart.style.setProperty('--rot', ((Math.random() - 0.5) * 50).toFixed(0) + 'deg');
+    heart.style.setProperty('--s', (12 + Math.random() * 14).toFixed(0) + 'px');
+    heart.style.setProperty('--c', heartColors[i % heartColors.length]);
+    heart.style.setProperty('--dur', (0.8 + Math.random() * 0.5).toFixed(2) + 's');
+    heart.addEventListener('animationend', () => heart.remove(), { once: true });
+    popLayer.append(heart);
+  }
+}
+
+$('#sceneWrap')?.addEventListener('pointerdown', (event) => {
+  if (event.target.closest('button, a, .hotspot')) return;
+  spawnHeartPop(event.clientX, event.clientY, 7);
+});
+FX.addHearts = spawnHeartPop;
+buildLoveStrip();
+buildFloatingHearts();
+
 /* ---------- Dialogs ---------- */
 const letterDialog = $('#letterDialog');
 const giftDialog = $('#giftDialog');
@@ -86,6 +169,7 @@ function syncScenePause() {
 function openLetter() {
   if (!letterDialog || letterDialog.open) return;
   FX.letterBurst();
+  FX.addHearts(window.innerWidth / 2, window.innerHeight * 0.3, 12);
   letterDialog.showModal();
   syncScenePause();
 }
@@ -117,6 +201,7 @@ function showGiftDialog(key, animateCard = false) {
   populateGift(key, animateCard);
   if (!giftDialog.open && giftDialog.isConnected && typeof giftDialog.showModal === 'function') {
     giftDialog.showModal();
+    FX.addHearts(window.innerWidth / 2, window.innerHeight * 0.26, 10);
     syncScenePause();
   }
 }
@@ -131,6 +216,7 @@ function openGift(key, delay = 430) {
 function nextGift() {
   const next = GIFT_ORDER[(GIFT_ORDER.indexOf(activeGiftKey) + 1) % GIFT_ORDER.length];
   FX.openGift(next);
+  FX.addHearts(window.innerWidth / 2, window.innerHeight * 0.26, 8);
   showGiftDialog(next, true);
 }
 
@@ -288,6 +374,9 @@ const hotspotItems = [];
 const gifts = {};
 const reindeerFleet = [];
 const wordSprites = [];
+const floatingLove = [];
+const heartBurstPool = [];
+let heartBurstCursor = 0;
 const snowLayers = [];
 const glowTweens = [];
 let starModel, starHover = 0;
@@ -296,6 +385,7 @@ const particles = [];
 const MAX_PARTICLES = 360;
 let shootingStar = null;
 let nextWishAt = 0;
+let nextAutoWishAt = 6;
 let glowTexture, dotTexture;
 const pointer = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
@@ -664,7 +754,7 @@ function buildTree() {
     tex.anisotropy = 4;
     return tex;
   });
-  const counts = [7, 7, 6, 6, 5, 4, 3, 2];
+  const counts = [8, 8, 7, 7, 6, 5, 4, 3];
   const golden = 2.39996;
   const rand = makeRng(1202);
   let wordIndex = 0;
@@ -1251,11 +1341,174 @@ function updateParticles(dt) {
   sparkGeo.attributes.color.needsUpdate = true;
 }
 
+/* ---------- Hearts that float in the night air ---------- */
+function makeHeartTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.translate(64, 68);
+  g.shadowColor = 'rgba(255,255,255,.9)';
+  g.shadowBlur = 14;
+  g.fillStyle = '#ffffff';
+  const draw = () => {
+    g.beginPath();
+    g.moveTo(0, 42);
+    g.bezierCurveTo(-20, 24, -56, 2, -46, -26);
+    g.bezierCurveTo(-38, -48, -8, -46, 0, -22);
+    g.bezierCurveTo(8, -46, 38, -48, 46, -26);
+    g.bezierCurveTo(56, 2, 20, 24, 0, 42);
+    g.closePath();
+    g.fill();
+  };
+  draw();
+  draw();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function buildFloatingLove() {
+  const heartTex = makeHeartTexture();
+
+  /* A few glowing “I love you” notes rising like little lanterns. */
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 144;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 512, 144);
+  g.font = 'italic 600 82px "Cormorant Garamond", Georgia, serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.shadowColor = '#ff8fab';
+  g.shadowBlur = 25;
+  g.fillStyle = '#ff8fab';
+  g.fillText('I love you', 256, 76);
+  g.fillText('I love you', 256, 76);
+  g.shadowBlur = 8;
+  g.fillStyle = '#ffe9ee';
+  g.fillText('I love you', 256, 77);
+  const wordTex = new THREE.CanvasTexture(c);
+  wordTex.colorSpace = THREE.SRGBColorSpace;
+  wordTex.anisotropy = 4;
+
+  const rand = makeRng(9091);
+  const colors = [0xffa3ba, 0xffc4d0, 0xffdf9c, 0xfff2e4, 0xf78fae];
+  const heartCount = isCompact ? 9 : 16;
+  for (let i = 0; i < heartCount; i += 1) {
+    const material = new THREE.SpriteMaterial({
+      map: heartTex, color: colors[i % colors.length], transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
+    });
+    const sprite = new THREE.Sprite(material);
+    const item = {
+      sprite, material, x: (rand() - 0.5) * 10, z: -3.5 + rand() * 8.5,
+      baseY: rand() * 8.4, height: 8.4, speed: 0.22 + rand() * 0.34, sway: 0.25 + rand() * 0.5,
+      phase: rand() * Math.PI * 2, size: 0.2 + rand() * 0.2, aspect: 1,
+      baseOpacity: 0.55 + rand() * 0.35, spin: 0.2 + rand() * 0.35,
+    };
+    sprite.scale.setScalar(item.size);
+    scene.add(sprite);
+    floatingLove.push(item);
+  }
+  const wordCount = isCompact ? 3 : 5;
+  for (let i = 0; i < wordCount; i += 1) {
+    const material = new THREE.SpriteMaterial({ map: wordTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+    const sprite = new THREE.Sprite(material);
+    const width = 0.95 + rand() * 0.35;
+    const item = {
+      sprite, material, x: (rand() - 0.5) * 9, z: -2.5 + rand() * 7,
+      baseY: rand() * 8.6, height: 8.6, speed: 0.18 + rand() * 0.2, sway: 0.3 + rand() * 0.45,
+      phase: rand() * Math.PI * 2, size: width, aspect: 0.285,
+      baseOpacity: 0.72 + rand() * 0.24, spin: 0.08 + rand() * 0.1,
+    };
+    sprite.scale.set(width, width * 0.285, 1);
+    scene.add(sprite);
+    floatingLove.push(item);
+  }
+}
+function updateFloatingLove() {
+  if (!floatingLove.length) return;
+  const still = reducedMotion;
+  for (const item of floatingLove) {
+    const y = still ? item.height * 0.5 : (item.baseY + timeNow * item.speed) % item.height;
+    const h = clamp((y + 0.5) / item.height, 0, 1);
+    const fadeIn = clamp(h / 0.14, 0, 1);
+    const fadeOut = clamp((1 - h) / 0.18, 0, 1);
+    const x = item.x + (still ? 0 : Math.sin(timeNow * 0.55 + item.phase) * item.sway);
+    item.sprite.position.set(x, -0.2 + y, item.z);
+    const twinkle = still ? 0.85 : 0.82 + 0.18 * Math.sin(timeNow * 1.7 + item.phase);
+    item.material.opacity = item.baseOpacity * fadeIn * fadeOut * twinkle;
+    item.sprite.visible = item.material.opacity > 0.02;
+    item.material.rotation = still ? 0 : Math.sin(timeNow * item.spin + item.phase) * 0.28;
+    const pulse = 1 + (still ? 0 : 0.08 * Math.sin(timeNow * 1.9 + item.phase));
+    item.sprite.scale.set(item.size * pulse, item.size * pulse * item.aspect, 1);
+  }
+}
+
+/* ---------- Heart bursts for gifts, wishes and the letter ---------- */
+function buildHeartBurstPool() {
+  const tex = makeHeartTexture();
+  const colors = [0xff9db4, 0xffc5d0, 0xffd98f, 0xfff1e6, 0xf78fae, 0xffe4aa];
+  for (let i = 0; i < 48; i += 1) {
+    const material = new THREE.SpriteMaterial({
+      map: tex, color: colors[i % colors.length], transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
+    });
+    const sprite = new THREE.Sprite(material);
+    sprite.visible = false;
+    scene.add(sprite);
+    heartBurstPool.push({ sprite, material, active: false, vx: 0, vy: 0, vz: 0, life: 0, maxLife: 1, size: 0.2, spin: 0, angle: 0 });
+  }
+}
+function heartBurst(pos, count = 16, speed = 1.9) {
+  if (reducedMotion || !heartBurstPool.length) return;
+  for (let i = 0; i < count; i += 1) {
+    const h = heartBurstPool[heartBurstCursor];
+    heartBurstCursor = (heartBurstCursor + 1) % heartBurstPool.length;
+    const angle = Math.random() * Math.PI * 2;
+    const spread = 0.3 + Math.random() * 0.7;
+    const sp = speed * (0.55 + Math.random() * 0.75);
+    h.active = true;
+    h.life = h.maxLife = 1.15 + Math.random() * 0.85;
+    h.vx = Math.cos(angle) * spread * sp;
+    h.vz = Math.sin(angle) * spread * sp;
+    h.vy = (0.55 + Math.random() * 0.75) * sp;
+    h.size = 0.17 + Math.random() * 0.17;
+    h.angle = (Math.random() - 0.5) * 0.9;
+    h.spin = (Math.random() - 0.5) * 3;
+    h.sprite.position.set(pos.x + Math.cos(angle) * 0.25, pos.y + Math.random() * 0.2, pos.z + Math.sin(angle) * 0.25);
+    h.sprite.visible = true;
+  }
+}
+function updateHeartBursts(dt) {
+  for (const h of heartBurstPool) {
+    if (!h.active) continue;
+    h.life -= dt;
+    if (h.life <= 0) {
+      h.active = false;
+      h.sprite.visible = false;
+      h.material.opacity = 0;
+      continue;
+    }
+    h.vy -= 0.9 * dt;
+    const damp = Math.max(0, 1 - 1.1 * dt);
+    h.vx *= damp;
+    h.vy *= damp;
+    h.vz *= damp;
+    h.sprite.position.x += h.vx * dt;
+    h.sprite.position.y += h.vy * dt;
+    h.sprite.position.z += h.vz * dt;
+    h.angle += h.spin * dt;
+    h.material.rotation = h.angle;
+    const fade = h.life / h.maxLife;
+    const pop = 1 - Math.pow(1 - clamp((1 - fade) / 0.22, 0, 1), 3);
+    h.material.opacity = Math.min(1, fade * 1.9) * (0.25 + 0.75 * pop);
+    h.sprite.scale.setScalar(h.size * (0.55 + 0.55 * pop));
+  }
+}
+
 /* ---------- A shooting star for wishes ---------- */
-function shootStar() {
+function shootStar(force = false) {
   const now = performance.now();
-  if (now < nextWishAt) return;
-  nextWishAt = now + 900;
+  if (!force && now < nextWishAt) return;
+  nextWishAt = now + 500;
   if (shootingStar) {
     scene.remove(shootingStar.sprite);
     shootingStar.sprite.material.dispose();
@@ -1454,12 +1707,14 @@ function connectFX() {
   FX.letterBurst = () => {
     starPulse = 1;
     spawnBurst(new THREE.Vector3(0, 7.1, 0.35), ['#ffe7b0', '#ffd27a', '#fff8e7', '#ffc1ca'], 88, 3.0, 2.0, 0.8);
+    heartBurst(new THREE.Vector3(0, 7.0, 0.5), 22, 2.2);
   };
   FX.openGift = (key) => {
     const gift = gifts[key];
     if (!gift) return;
     gift.open = true;
     spawnBurst(gift.topWorld, gift.palette, 70, 2.7, 1.8, 0.95);
+    heartBurst(gift.topWorld, 18, 2.0);
     const item = hotspotItems.find((entry) => entry.kind === 'gift' && entry.key === key);
     if (item) {
       item.el.classList.add('is-open');
@@ -1592,9 +1847,15 @@ function animate(now) {
     }
   }
 
+  if (!paused && !reducedMotion && !shootingStar && timeNow > nextAutoWishAt) {
+    shootStar(true);
+    nextAutoWishAt = timeNow + 12 + Math.random() * 8;
+  }
   updateSnow(dt);
   updateShootingStar(dt);
   updateParticles(dt);
+  updateFloatingLove();
+  updateHeartBursts(dt);
   renderer.render(scene, camera);
   if (!sceneReady) {
     sceneReady = true;
@@ -1646,6 +1907,9 @@ function initScene() {
   buildReindeer();
   buildSnow();
   buildSparks();
+  buildFloatingLove();
+  buildHeartBurstPool();
+  nextAutoWishAt = 6;
   setupHotspots();
   setupInteraction();
   connectFX();
