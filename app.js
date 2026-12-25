@@ -30,7 +30,7 @@ const GIFTS = {
     title: 'A promise, tied in gold',
     tagline: 'For all the days after today — and every quiet, ordinary Tuesday in between.',
     message: 'I promise to keep choosing you — on the sparkling days and the quiet ones. I promise to listen, to laugh with you, to cheer for your dreams, and to be a soft place to land. If I ever get it wrong, I’ll keep learning how to love you better. You’ll never have to wonder where you stand with me.',
-    closing: 'Always in your corner. ♡',
+    closing: 'Always in your corner, Divya. ♡',
     palette: ['#ffe4aa', '#f3b06c', '#ffd9d0', '#fff6df'],
   },
   words: {
@@ -40,8 +40,8 @@ const GIFTS = {
     kicker: 'Gift 02 · For whenever you forget',
     title: 'A few reasons I adore you',
     tagline: 'A little collection of the ways you make my world softer and brighter.',
-    message: 'You are the warm light I look for at the end of every day. I adore your laugh, your soft heart, and the way you make ordinary moments feel like something worth keeping. You are kind, clever, beautiful — and so easy to love. Being loved by you is my favorite part of every single day, and getting to love you back is the best gift I’ve ever been given.',
-    closing: 'You are so deeply loved. ♡',
+    message: 'Divya, you are the warm light I look for at the end of every day. I adore your laugh, your soft heart, and the way you make ordinary moments feel like something worth keeping. You are kind, clever, beautiful — and so easy to love. Being loved by you is my favorite part of every single day, and getting to love you back is the best gift I’ve ever been given.',
+    closing: 'You are so deeply loved, Divya. ♡',
     palette: ['#ffd3d7', '#ffe7bb', '#b8f0d5', '#fff7e8'],
   },
   memory: {
@@ -51,8 +51,8 @@ const GIFTS = {
     kicker: 'Gift 03 · For our first two months',
     title: 'Our little memory jar',
     tagline: 'A cozy place for every moment we’ve shared — and every one still to come.',
-    message: 'Two months of you, and already my heart is full of favorite moments. The long talks, the silly jokes, the quiet comfort of simply being near you. I’m keeping every one of them safe in this little jar. These two months are only the opening page. I can’t wait to collect a whole lifetime of ordinary, wonderful memories with you.',
-    closing: 'Here’s to everything still to come. ♡',
+    message: 'Two months of you, Divya, and already my heart is full of favorite moments. The long talks, the silly jokes, the quiet comfort of simply being near you. I’m keeping every one of them safe in this little jar. These two months are only the opening page. I can’t wait to collect a whole lifetime of ordinary, wonderful memories with you.',
+    closing: 'Here’s to everything still to come, Divya. ♡',
     palette: ['#cfe1ff', '#ffe6b8', '#f6c3d0', '#fff7e8'],
   },
   ordinary: {
@@ -61,8 +61,8 @@ const GIFTS = {
     kicker: 'Gift 04 · For every ordinary day',
     title: 'The terribly unremarkable things',
     tagline: 'Grocery lists, misplaced keys, and half-finished cups of tea.',
-    message: 'I want the terribly unremarkable things with you. The grocery lists, the misplaced keys, the half-finished cups of tea that go cold because we became too busy talking. I want to know what you look like when you have just woken up, before the world has asked anything of you. I want to be there on the days when nothing particularly wonderful happens — because with you, even an uneventful Wednesday feels like a life worth writing poetry about.',
-    closing: 'You have made a home out of the little things. ♡',
+    message: 'Divya, I want the terribly unremarkable things with you. The grocery lists, the misplaced keys, the half-finished cups of tea that go cold because we became too busy talking. I want to know what you look like when you have just woken up, before the world has asked anything of you. I want to be there on the days when nothing particularly wonderful happens — because with you, even an uneventful Wednesday feels like a life worth writing poetry about.',
+    closing: 'You have made a home out of the little things, Divya. ♡',
     palette: ['#ffd3dc', '#ffe6b8', '#cfe0ff', '#fff7e8'],
   },
   little: {
@@ -72,7 +72,7 @@ const GIFTS = {
     title: 'A thousand little things',
     tagline: 'It is never just one thing. It is all of them, together.',
     message: 'It isn’t one thing. It is the accumulation of a thousand little things. The way your voice changes when you are excited. The expression on your face when you are trying very hard not to laugh. The way your eyes light up when you speak about something you love. You needn’t perform loveliness for me. You could simply exist, and I would still spend my days wondering how I got so impossibly lucky.',
-    closing: 'You are my favourite interruption. ♡',
+    closing: 'You are my favourite interruption, Divya. ♡',
     palette: ['#dcd4ff', '#ffd9e2', '#ffe8bf', '#fff7e8'],
   },
   forever: {
@@ -82,7 +82,7 @@ const GIFTS = {
     title: 'One more ordinary day',
     tagline: 'A thousand years would not be enough. I would still ask for one more.',
     message: 'I think I could be given a thousand years and still find myself asking for one more day. Just one more ordinary, unremarkable day with you. I want to be there for your triumphs, and even more for your defeats. I want all the little lives hidden inside one lifetime — the mornings, the stories, the quiet afternoons of doing absolutely nothing. I cannot imagine a single version of forever that does not have you in it.',
-    closing: 'Ridiculously, helplessly yours. ♡',
+    closing: 'Ridiculously, helplessly yours, Divya. ♡',
     palette: ['#ffe0ab', '#cfe0ff', '#ffd3dc', '#fff7e8'],
   },
 };
@@ -108,7 +108,7 @@ const heartColors = ['#f7b4be', '#ffd18a', '#fff0dc', '#f58ea4', '#f9c9d3', '#ff
 function buildLoveStrip() {
   const track = $('#loveStrip');
   if (!track) return;
-  const notes = ['I love you', 'my favorite person', 'two months & counting', 'I love you', 'you & me, always', 'merry Christmas, my love', 'I love you', 'every day with you'];
+  const notes = ['I love you, Divya', 'my favorite person', 'two months & counting', 'I love you, Divya', 'Divya & me, always', 'merry Christmas, Divya', 'I love you, Divya', 'every day with you'];
   const makeGroup = () => {
     const group = document.createElement('div');
     group.className = 'love-strip-group';
@@ -1400,26 +1400,29 @@ function makeHeartTexture() {
 function buildFloatingLove() {
   const heartTex = makeHeartTexture();
 
-  /* A few glowing “I love you” notes rising like little lanterns. */
-  const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 144;
-  const g = c.getContext('2d');
-  g.clearRect(0, 0, 512, 144);
-  g.font = 'italic 600 82px "Cormorant Garamond", Georgia, serif';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.shadowColor = '#ff8fab';
-  g.shadowBlur = 25;
-  g.fillStyle = '#ff8fab';
-  g.fillText('I love you', 256, 76);
-  g.fillText('I love you', 256, 76);
-  g.shadowBlur = 8;
-  g.fillStyle = '#ffe9ee';
-  g.fillText('I love you', 256, 77);
-  const wordTex = new THREE.CanvasTexture(c);
-  wordTex.colorSpace = THREE.SRGBColorSpace;
-  wordTex.anisotropy = 4;
+  /* A few glowing “I love you” and “I love you, Divya” notes rising like little lanterns. */
+  const wordTex = [['I love you', 82], ['I love you, Divya', 62]].map(([label, size]) => {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 144;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 512, 144);
+    g.font = `italic 600 ${size}px "Cormorant Garamond", Georgia, serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.shadowColor = '#ff8fab';
+    g.shadowBlur = 25;
+    g.fillStyle = '#ff8fab';
+    g.fillText(label, 256, 76);
+    g.fillText(label, 256, 76);
+    g.shadowBlur = 8;
+    g.fillStyle = '#ffe9ee';
+    g.fillText(label, 256, 77);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  });
 
   const rand = makeRng(9091);
   const colors = [0xffa3ba, 0xffc4d0, 0xffdf9c, 0xfff2e4, 0xf78fae];
@@ -1441,7 +1444,7 @@ function buildFloatingLove() {
   }
   const wordCount = isCompact ? 3 : 5;
   for (let i = 0; i < wordCount; i += 1) {
-    const material = new THREE.SpriteMaterial({ map: wordTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+    const material = new THREE.SpriteMaterial({ map: wordTex[i % wordTex.length], transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
     const sprite = new THREE.Sprite(material);
     const width = 0.95 + rand() * 0.35;
     const item = {
