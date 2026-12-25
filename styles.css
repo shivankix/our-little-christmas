@@ -1097,6 +1097,100 @@ dialog[open] { animation: dialog-in .42s cubic-bezier(.16, 1, .3, 1) both; }
   .letter-sheet::after { right: 12px; bottom: 80px; }
 }
 
+/* ---------- Page snow, cursor hearts & click sparkle ---------- */
+.page-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .6s ease;
+}
+.page-snow.is-off { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.snowflake {
+  position: absolute;
+  top: -6vh;
+  left: var(--x, 50%);
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, rgba(224, 238, 255, .55) 66%, rgba(224, 238, 255, 0));
+  box-shadow: 0 0 6px rgba(200, 224, 255, .4);
+  opacity: 0;
+  animation: page-snow-fall var(--dur, 26s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.snowflake--glyph {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: rgba(232, 242, 255, .92);
+  font-size: var(--s, 12px);
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(190, 218, 255, .55);
+}
+@keyframes page-snow-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  8% { opacity: var(--o, .6); }
+  50% { transform: translate3d(var(--sway, 22px), 58vh, 0) rotate(180deg); }
+  92% { opacity: var(--o, .6); }
+  100% { opacity: 0; transform: translate3d(calc(var(--sway, 22px) * -1), 112vh, 0) rotate(360deg); }
+}
+
+.cursor-heart-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cursor-heart {
+  position: absolute;
+  left: var(--x, 50vw);
+  top: var(--y, 50vh);
+  color: var(--c, #f7b4be);
+  font-size: var(--s, 12px);
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 190, 200, .6), 0 2px 6px rgba(0, 0, 0, .25);
+  opacity: 0;
+  animation: cursor-heart-drift var(--dur, 1s) ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes cursor-heart-drift {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  20% { opacity: .95; transform: translate(calc(-50% + var(--dx, 0px) * .3), calc(-50% - 6px)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 44px)) scale(.7); }
+}
+
+.click-ring-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 53;
+  overflow: hidden;
+  pointer-events: none;
+}
+.click-ring {
+  position: absolute;
+  left: var(--x, 50vw);
+  top: var(--y, 50vh);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1.5px solid rgba(243, 207, 136, .9);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(243, 207, 136, .35);
+  opacity: 0;
+  animation: click-ring .55s cubic-bezier(.2, .7, .3, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes click-ring {
+  0% { opacity: .9; transform: scale(.3); }
+  100% { opacity: 0; transform: scale(3.4); }
+}
+
 /* ---------- Letter memories ---------- */
 .memories {
   position: relative;

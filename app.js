@@ -176,13 +176,94 @@ function spawnHeartPop(clientX, clientY, count = 8) {
   }
 }
 
-$('#sceneWrap')?.addEventListener('pointerdown', (event) => {
-  if (event.target.closest('button, a, .hotspot')) return;
-  spawnHeartPop(event.clientX, event.clientY, 7);
+/* ---------- Small snow falling over the whole page ---------- */
+let pageSnowLayer = null;
+function buildPageSnow() {
+  if (!pageSnowLayer || !pageSnowLayer.isConnected) {
+    pageSnowLayer = document.createElement('div');
+    pageSnowLayer.className = 'page-snow';
+    pageSnowLayer.setAttribute('aria-hidden', 'true');
+    document.body.append(pageSnowLayer);
+  }
+  if (reducedMotion || pageSnowLayer.childElementCount) return;
+  const count = window.innerWidth < 700 ? 24 : 44;
+  const glyphs = ['❄', '✦'];
+  for (let i = 0; i < count; i += 1) {
+    const flake = document.createElement('span');
+    const isGlyph = i % 4 === 3;
+    flake.className = isGlyph ? 'snowflake snowflake--glyph' : 'snowflake';
+    if (isGlyph) flake.textContent = glyphs[i % glyphs.length];
+    flake.style.setProperty('--x', (Math.random() * 100).toFixed(2) + '%');
+    flake.style.setProperty('--s', (isGlyph ? 8 + Math.random() * 7 : 2.5 + Math.random() * 4).toFixed(1) + 'px');
+    flake.style.setProperty('--dur', (16 + Math.random() * 20).toFixed(1) + 's');
+    flake.style.setProperty('--delay', (-Math.random() * 36).toFixed(1) + 's');
+    flake.style.setProperty('--sway', (14 + Math.random() * 34).toFixed(0) + 'px');
+    flake.style.setProperty('--o', (0.35 + Math.random() * 0.5).toFixed(2));
+    pageSnowLayer.append(flake);
+  }
+}
+function setPageSnow(value) {
+  if (!pageSnowLayer) return;
+  pageSnowLayer.classList.toggle('is-off', !value);
+}
+
+/* ---------- Hearts that follow the cursor ---------- */
+let cursorHeartLayer = null;
+let lastCursorHeart = 0;
+function spawnCursorHeart(x, y) {
+  if (reducedMotion) return;
+  const now = performance.now();
+  if (now - lastCursorHeart < 64) return;
+  lastCursorHeart = now;
+  if (!cursorHeartLayer || !cursorHeartLayer.isConnected) {
+    cursorHeartLayer = document.createElement('div');
+    cursorHeartLayer.className = 'cursor-heart-layer';
+    cursorHeartLayer.setAttribute('aria-hidden', 'true');
+    document.body.append(cursorHeartLayer);
+  }
+  if (cursorHeartLayer.childElementCount > 26) return;
+  const heart = document.createElement('span');
+  heart.className = 'cursor-heart';
+  heart.textContent = Math.random() > 0.35 ? '♥' : '♡';
+  heart.style.setProperty('--x', (x + (Math.random() - 0.5) * 10).toFixed(0) + 'px');
+  heart.style.setProperty('--y', (y + (Math.random() - 0.5) * 8).toFixed(0) + 'px');
+  heart.style.setProperty('--dx', ((Math.random() - 0.5) * 34).toFixed(0) + 'px');
+  heart.style.setProperty('--s', (9 + Math.random() * 7).toFixed(0) + 'px');
+  heart.style.setProperty('--c', heartColors[Math.floor(Math.random() * heartColors.length)]);
+  heart.style.setProperty('--dur', (0.85 + Math.random() * 0.5).toFixed(2) + 's');
+  heart.addEventListener('animationend', () => heart.remove(), { once: true });
+  cursorHeartLayer.append(heart);
+}
+document.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch') return;
+  spawnCursorHeart(event.clientX, event.clientY);
+}, { passive: true });
+
+/* ---------- A little sparkle on every click ---------- */
+let clickRingLayer = null;
+document.addEventListener('pointerdown', (event) => {
+  if (event.button > 0) return;
+  spawnHeartPop(event.clientX, event.clientY, 5);
+  if (reducedMotion) return;
+  if (!clickRingLayer || !clickRingLayer.isConnected) {
+    clickRingLayer = document.createElement('div');
+    clickRingLayer.className = 'click-ring-layer';
+    clickRingLayer.setAttribute('aria-hidden', 'true');
+    document.body.append(clickRingLayer);
+  }
+  if (clickRingLayer.childElementCount > 12) return;
+  const ring = document.createElement('span');
+  ring.className = 'click-ring';
+  ring.style.setProperty('--x', event.clientX.toFixed(0) + 'px');
+  ring.style.setProperty('--y', event.clientY.toFixed(0) + 'px');
+  ring.addEventListener('animationend', () => ring.remove(), { once: true });
+  clickRingLayer.append(ring);
 });
+
 FX.addHearts = spawnHeartPop;
 buildLoveStrip();
 buildFloatingHearts();
+buildPageSnow();
 
 /* ---------- Dialogs ---------- */
 const letterDialog = $('#letterDialog');
@@ -274,6 +355,7 @@ snowBtn?.addEventListener('click', () => {
   snowBtn.setAttribute('aria-pressed', String(snowOn));
   snowBtn.setAttribute('aria-label', snowOn ? 'Turn snow off' : 'Turn snow on');
   FX.setSnow(snowOn);
+  setPageSnow(snowOn);
   showToast(snowOn ? 'Let it snow ❄' : 'Snow paused');
 });
 $('#wishToggle')?.addEventListener('click', () => {
