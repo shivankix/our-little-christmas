@@ -55,8 +55,39 @@ const GIFTS = {
     closing: 'Here’s to everything still to come. ♡',
     palette: ['#cfe1ff', '#ffe6b8', '#f6c3d0', '#fff7e8'],
   },
+  ordinary: {
+    theme: 'ordinary',
+    icon: 'icon-tea',
+    kicker: 'Gift 04 · For every ordinary day',
+    title: 'The terribly unremarkable things',
+    tagline: 'Grocery lists, misplaced keys, and half-finished cups of tea.',
+    message: 'I want the terribly unremarkable things with you. The grocery lists, the misplaced keys, the half-finished cups of tea that go cold because we became too busy talking. I want to know what you look like when you have just woken up, before the world has asked anything of you. I want to be there on the days when nothing particularly wonderful happens — because with you, even an uneventful Wednesday feels like a life worth writing poetry about.',
+    closing: 'You have made a home out of the little things. ♡',
+    palette: ['#ffd3dc', '#ffe6b8', '#cfe0ff', '#fff7e8'],
+  },
+  little: {
+    theme: 'little',
+    icon: 'icon-spark',
+    kicker: 'Gift 05 · For when you wonder what I see in you',
+    title: 'A thousand little things',
+    tagline: 'It is never just one thing. It is all of them, together.',
+    message: 'It isn’t one thing. It is the accumulation of a thousand little things. The way your voice changes when you are excited. The expression on your face when you are trying very hard not to laugh. The way your eyes light up when you speak about something you love. You needn’t perform loveliness for me. You could simply exist, and I would still spend my days wondering how I got so impossibly lucky.',
+    closing: 'You are my favourite interruption. ♡',
+    palette: ['#dcd4ff', '#ffd9e2', '#ffe8bf', '#fff7e8'],
+  },
+  forever: {
+    theme: 'forever',
+    icon: 'icon-moon',
+    kicker: 'Gift 06 · For all the days I still want with you',
+    title: 'One more ordinary day',
+    tagline: 'A thousand years would not be enough. I would still ask for one more.',
+    message: 'I think I could be given a thousand years and still find myself asking for one more day. Just one more ordinary, unremarkable day with you. I want to be there for your triumphs, and even more for your defeats. I want all the little lives hidden inside one lifetime — the mornings, the stories, the quiet afternoons of doing absolutely nothing. I cannot imagine a single version of forever that does not have you in it.',
+    closing: 'Ridiculously, helplessly yours. ♡',
+    palette: ['#ffe0ab', '#cfe0ff', '#ffd3dc', '#fff7e8'],
+  },
 };
 const GIFT_ORDER = ['promise', 'words', 'memory'];
+const GIFT_DIALOG_ORDER = ['promise', 'words', 'memory', 'ordinary', 'little', 'forever'];
 
 /* ---------- Toast ---------- */
 const toast = $('#toast');
@@ -214,7 +245,7 @@ function openGift(key, delay = 430) {
   }, delay);
 }
 function nextGift() {
-  const next = GIFT_ORDER[(GIFT_ORDER.indexOf(activeGiftKey) + 1) % GIFT_ORDER.length];
+  const next = GIFT_DIALOG_ORDER[(GIFT_DIALOG_ORDER.indexOf(activeGiftKey) + 1) % GIFT_DIALOG_ORDER.length];
   FX.openGift(next);
   FX.addHearts(window.innerWidth / 2, window.innerHeight * 0.26, 8);
   showGiftDialog(next, true);
@@ -466,36 +497,36 @@ function buildSkyTexture() {
   const g = c.getContext('2d');
   const rand = makeRng(2412);
   const sky = g.createLinearGradient(0, 0, 0, 1024);
-  sky.addColorStop(0, '#020d17');
-  sky.addColorStop(0.32, '#07202c');
-  sky.addColorStop(0.58, '#0e3238');
-  sky.addColorStop(0.78, '#16423f');
-  sky.addColorStop(0.92, '#0c2729');
-  sky.addColorStop(1, '#071b1d');
+  sky.addColorStop(0, '#01040f');
+  sky.addColorStop(0.32, '#040d28');
+  sky.addColorStop(0.58, '#0a1f4a');
+  sky.addColorStop(0.78, '#14366f');
+  sky.addColorStop(0.92, '#0b2150');
+  sky.addColorStop(1, '#060f28');
   g.fillStyle = sky;
   g.fillRect(0, 0, 1024, 1024);
   let neb = g.createRadialGradient(640, 600, 10, 640, 600, 470);
-  neb.addColorStop(0, 'rgba(47, 122, 111, .34)');
-  neb.addColorStop(0.5, 'rgba(29, 84, 82, .15)');
+  neb.addColorStop(0, 'rgba(64, 104, 214, .34)');
+  neb.addColorStop(0.5, 'rgba(34, 62, 150, .16)');
   neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
   g.fillStyle = neb;
   g.fillRect(0, 0, 1024, 1024);
   neb = g.createRadialGradient(200, 120, 10, 200, 120, 360);
-  neb.addColorStop(0, 'rgba(30, 80, 108, .26)');
+  neb.addColorStop(0, 'rgba(40, 62, 148, .28)');
   neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
   g.fillStyle = neb;
   g.fillRect(0, 0, 1024, 1024);
   neb = g.createRadialGradient(820, 780, 10, 820, 780, 300);
-  neb.addColorStop(0, 'rgba(140, 98, 72, .16)');
+  neb.addColorStop(0, 'rgba(120, 88, 190, .16)');
   neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
   g.fillStyle = neb;
   g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 230; i += 1) {
+  for (let i = 0; i < 300; i += 1) {
     const x = rand() * 1024;
     const y = rand() * 640;
     const r = 0.45 + rand() * rand() * 1.7;
     g.globalAlpha = 0.16 + rand() * 0.58;
-    g.fillStyle = rand() > 0.78 ? '#ffe6c2' : '#e4f2ff';
+    g.fillStyle = rand() > 0.82 ? '#ffe8c8' : rand() > 0.5 ? '#e4f2ff' : '#bcd6ff';
     g.beginPath();
     g.arc(x, y, r, 0, Math.PI * 2);
     g.fill();
@@ -509,7 +540,7 @@ function buildSkyTexture() {
 }
 function buildSkyAndLights() {
   scene.background = buildSkyTexture();
-  const hemi = new THREE.HemisphereLight(0x9ed2e0, 0x152b28, 1.15);
+  const hemi = new THREE.HemisphereLight(0xa6c4ff, 0x17264c, 1.15);
   scene.add(hemi);
   const moonLight = new THREE.DirectionalLight(0xd4e6ff, 2.35);
   moonLight.position.set(5.5, 10, 7);
@@ -1883,7 +1914,7 @@ function initScene() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a2225, 0.019);
+  scene.fog = new THREE.FogExp2(0x071433, 0.019);
   camera = new THREE.PerspectiveCamera(34, 1, 0.1, 160);
 
   controls = new OrbitControls(camera, canvas);
